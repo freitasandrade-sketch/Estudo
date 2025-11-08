@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tetraedro - Cálculo do Volume</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      font-weight: 600;
+      background-color: #343a40;
+      color: #fff;
+      border-radius: 16px 16px 0 0;
+    }
+    textarea {
+      resize: none;
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-size: 0.95rem;
+    }
+    button.copy-btn {
+      background-color: #198754;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    button.copy-btn:hover {
+      background-color: #157347;
+      transform: scale(1.03);
+    }
+    button.copy-btn:disabled {
+      background-color: #6c757d !important;
+      cursor: default;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h3 class="text-center mb-4">Cálculo do Volume do Tetraedro</h3>
+
+    <!-- Caixa 1 -->
+    <div class="card">
+      <div class="card-header">Situação Problema</div>
+      <div class="card-body">
+        <textarea id="box1" rows="2" readonly>
+Calcule o volume do tetraedro de vértices A(1,2,1), B(7,4,3), C(4,6,2) е D(3,3,3).
+        </textarea>
+        <div class="text-end mt-2">
+          <button class="copy-btn" onclick="copyText(this, 'box1')">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caixa 2 -->
+    <div class="card">
+      <div class="card-header">Vetores calculados</div>
+      <div class="card-body">
+        <textarea id="box2" rows="3" readonly>
+AB = (6, 2, 2), 
+AC = (3, 4, 1), 
+AD = (2, 1, 2).
+        </textarea>
+        <div class="text-end mt-2">
+          <button class="copy-btn" onclick="copyText(this, 'box2')">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caixa 3 -->
+    <div class="card">
+      <div class="card-header">Calculo de Determinante</div>
+      <div class="card-body">
+        <textarea id="box3" rows="10" readonly>
+Soma das diagonais principais (descendo ↘):
+    (6×4×2)=48
+    (2×1×2)=4
+    (2×3×1)=6
+    Soma = 48+4+6=58
+
+Soma das diagonais secundárias (subindo ↗):
+    (2×4×2)=16
+    (1×1×6)=6
+    (2×3×2)=12
+    Soma = 16+6+12=34
+
+Determinante:
+    det(M)=(Soma Principal)−(Soma Secundária)
+    det(M)=58−34=24
+        </textarea>
+        <div class="text-end mt-2">
+          <button class="copy-btn" onclick="copyText(this, 'box3')">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caixa 4 -->
+    <div class="card">
+      <div class="card-header">Resposta final</div>
+      <div class="card-body">
+        <textarea id="box4" rows="4" readonly>
+O volume do tetraedro é 1/6 do módulo do determinante que calculamos.
+
+V = 1/6 × |det(M)| 
+V = 1/6 × |24| 
+V = 4
+        </textarea>
+        <div class="text-end mt-2">
+          <button class="copy-btn" onclick="copyText(this, 'box4')">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function copyText(button, id) {
+      const text = document.getElementById(id);
+      navigator.clipboard.writeText(text.value);
+      
+      // Feedback visual
+      const originalText = button.textContent;
+      button.textContent = "Copiado ✓";
+      button.disabled = true;
+      
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.disabled = false;
+      }, 2000);
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
